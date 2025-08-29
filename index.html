@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="doc-title">大正歴史探究サイト</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 使用するフォントを読み込み */
+        @import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap');
+
+        /* CSSカスタムプロパティ（変数）を定義 */
+        :root {
+            --bg-color: #f8f9fa;
+            --main-bg-color: #fff;
+            --main-text-color: #343a40;
+            --accent-color: #007bff;
+            --accent-text-color: #fff;
+            --shadow-color: rgba(0, 123, 255, 0.5);
+            --link-color: #007bff;
+        }
+
+        /* 炭治郎モードのテーマ色 */
+        .tanjiro-mode {
+            --bg-color: #eff3f0;
+            --main-bg-color: #fff;
+            --main-text-color: #343a40;
+            --accent-color: #4CAF50;
+            /* 緑 */
+            --accent-text-color: #f0f0f0;
+            --shadow-color: #2e7d32;
+            --link-color: #4CAF50;
+        }
+
+        /* 善逸モードのテーマ色 */
+        .zenitsu-mode {
+            --bg-color: #fffaf0;
+            --main-bg-color: #fff;
+            --main-text-color: #4a4a4a;
+            --accent-color: #FFD700;
+            /* 金色 */
+            --accent-text-color: #605c5c;
+            --shadow-color: #ffb700;
+            --link-color: #ffc107;
+        }
+
+        /* 禰󠄀豆子モードのテーマ色 */
+        .nezuko-mode {
+            --bg-color: #fcf4ec;
+            --main-bg-color: #fff;
+            --main-text-color: #4a4a4a;
+            --accent-color: #e67e96;
+            /* ピンク */
+            --accent-text-color: #fff;
+            --shadow-color: #cf6e83;
+            --link-color: #e67e96;
+        }
+
+        body {
+            font-family: 'Shippori Mincho', serif;
+            background-color: var(--bg-color);
+            color: var(--main-text-color);
+            line-height: 1.8;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        .container {
+            max-width: 900px;
+        }
+
+        .header {
+            background-color: var(--accent-color);
+            color: var(--accent-text-color);
+            padding: 2.5rem 0;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            text-shadow: 2px 2px var(--shadow-color);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+        }
+
+        .card {
+            background-color: var(--main-bg-color);
+            border: 2px solid var(--accent-color);
+            box-shadow: 8px 8px 0px var(--shadow-color);
+            transition: background-color 0.5s, border-color 0.5s, box-shadow 0.5s;
+        }
+
+        .card h2 {
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: var(--accent-text-color);
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            box-shadow: 4px 4px 0px var(--shadow-color);
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(2px) translateX(2px);
+            box-shadow: 2px 2px 0px var(--shadow-color);
+        }
+
+        .theme-selector-btn {
+            background-color: transparent;
+            border: 2px solid var(--main-text-color);
+            color: var(--main-text-color);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .theme-selector-btn:hover {
+            opacity: 0.8;
+        }
+
+        .theme-selector-btn.active {
+            background-color: var(--accent-color);
+            color: var(--accent-text-color);
+        }
+
+        .link {
+            color: var(--link-color);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="p-8">
+
+    <div class="container mx-auto rounded-xl overflow-hidden shadow-2xl">
+
+        <!-- ヘッダー -->
+        <header class="header text-center rounded-t-xl p-8">
+            <h1 id="main-title" class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2">大正歴史探究サイト</h1>
+            <p id="tagline" class="text-base sm:text-lg">〜大学受験 日本史探究〜</p>
+        </header>
+
+        <!-- メインコンテンツ -->
+        <main class="p-8 sm:p-12 lg:p-16 rounded-b-xl" style="background-color: var(--main-bg-color);">
+            <section id="theme-selector" class="mb-8 text-center">
+                <p id="theme-intro" class="text-lg mb-4">先生のモードを切り替えよう！</p>
+                <button id="default-btn" class="theme-selector-btn mr-4">シンプル</button>
+                <button id="tanjiro-btn" class="theme-selector-btn mr-4">炭治郎</button>
+                <button id="zenitsu-btn" class="theme-selector-btn mr-4">善逸</button>
+                <button id="nezuko-btn" class="theme-selector-btn">禰󠄀豆子</button>
+            </section>
+
+            <!-- トピック一覧ページ -->
+            <div id="topic-list-page">
+                <section id="intro" class="mb-12 text-center">
+                    <p id="intro-text" class="text-lg mb-4">
+                        大正時代は、わずか15年という短い期間でしたが、日本の歴史が大きく動いた時代です。<br class="hidden sm:block">
+                        政治、経済、社会、文化の各分野で、近代化が進み、新しい動きが次々と現れました。
+                    </p>
+                    <a id="intro-btn" href="#topics" class="btn inline-block">探究を始める →</a>
+                </section>
+
+                <section id="topics">
+                    <h2 id="topics-title" class="text-center text-3xl font-bold mb-8">大正時代を紐解く3つのトピック</h2>
+
+                    <!-- トピック1: 大正デモクラシー -->
+                    <div class="card p-6 mb-8 rounded-xl">
+                        <h3 id="topic1-title" class="text-2xl font-bold mb-4">大正デモクラシーと政治</h3>
+                        <div class="flex flex-col lg:flex-row items-center gap-6">
+                            <img id="topic1-img" src="https://placehold.co/400x250/e74c3c/ffffff?text=Democracy"
+                                alt="大正デモクラシーのイメージ画像" class="rounded-lg w-full lg:w-1/2">
+                            <div class="flex-1">
+                                <p id="topic1-desc" class="mb-4">
+                                    大正時代は、民衆が政治に参加しようとする動きが活発化した「大正デモクラシー」の時代でした。政党政治が発展し、普通選挙を求める運動が全国に広がります。これにより、国民の声が政治に反映されやすくなりました。
+                                </p>
+                                <a href="#" data-topic="democracy" class="link hover:underline topic-link">さらに深掘りする
+                                    →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- トピック2: 第一次世界大戦と経済 -->
+                    <div class="card p-6 mb-8 rounded-xl">
+                        <h3 id="topic2-title" class="text-2xl font-bold mb-4">第一次世界大戦と経済発展</h3>
+                        <div class="flex flex-col lg:flex-row-reverse items-center gap-6">
+                            <img id="topic2-img" src="https://placehold.co/400x250/e74c3c/ffffff?text=Economy"
+                                alt="第一次世界大戦のイメージ画像" class="rounded-lg w-full lg:w-1/2">
+                            <div class="flex-1">
+                                <p id="topic2-desc" class="mb-4">
+                                    第一次世界大戦が始まると、日本は連合国側に加わり、ヨーロッパの産業が停滞した隙に輸出を急増させました。これを「大戦景気」と呼び、重化学工業を中心に経済が大きく発展しました。この時代、成金と呼ばれる人々が多数現れました。
+                                </p>
+                                <a href="#" data-topic="economy" class="link hover:underline topic-link">さらに深掘りする →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- トピック3: 関東大震災と社会 -->
+                    <div class="card p-6 mb-8 rounded-xl">
+                        <h3 id="topic3-title" class="text-2xl font-bold mb-4">関東大震災と社会の変化</h3>
+                        <div class="flex flex-col lg:flex-row items-center gap-6">
+                            <img id="topic3-img" src="https://placehold.co/400x250/e74c3c/ffffff?text=Earthquake"
+                                alt="関東大震災のイメージ画像" class="rounded-lg w-full lg:w-1/2">
+                            <div class="flex-1">
+                                <p id="topic3-desc" class="mb-4">
+                                    1923年に発生した関東大震災は、首都圏に甚大な被害をもたらしました。この震災を機に、近代的な都市計画が進められ、新しい建築様式や生活スタイルが生まれました。一方で、社会の混乱からさまざまなデマが流れ、悲劇も起こりました。
+                                </p>
+                                <a href="#" data-topic="earthquake" class="link hover:underline topic-link">さらに深掘りする
+                                    →</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 年表セクション -->
+                <section id="timeline" class="mt-12">
+                    <h2 class="text-center text-3xl font-bold mb-8">大正年表</h2>
+                    <div class="card p-6 rounded-xl">
+                        <ul id="timeline-list" class="space-y-4">
+                            <!-- JSで内容を挿入 -->
+                        </ul>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 詳細ページとクイズ -->
+            <div id="detail-page" class="hidden">
+                <button id="back-btn" class="btn mb-8">← 戻る</button>
+                <div class="card p-6 rounded-xl">
+                    <h3 id="detail-title" class="text-2xl font-bold mb-4"></h3>
+                    <div id="detail-content" class="mb-8"></div>
+                </div>
+
+                <!-- クイズセクション -->
+                <div id="quiz-section" class="card p-6 mt-8 rounded-xl">
+                    <h4 class="text-2xl font-bold mb-4">知識確認クイズ！</h4>
+                    <p id="quiz-question" class="text-lg mb-4"></p>
+                    <div id="quiz-options" class="flex flex-col space-y-2">
+                        <!-- クイズの選択肢を挿入 -->
+                    </div>
+                    <p id="quiz-feedback" class="mt-4 font-bold"></p>
+                    <button id="next-quiz-btn" class="btn mt-4 hidden">次の問題へ →</button>
+                    <button id="show-result-btn" class="btn mt-4 hidden">結果を見る →</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // DOM要素の取得
+        const body = document.body;
+        const topicListPage = document.getElementById('topic-list-page');
+        const detailPage = document.getElementById('detail-page');
+        const backBtn = document.getElementById('back-btn');
+        const topicLinks = document.querySelectorAll('.topic-link');
+        const quizSection = document.getElementById('quiz-section');
+        const quizQuestionElem = document.getElementById('quiz-question');
+        const quizOptionsElem = document.getElementById('quiz-options');
+        const quizFeedbackElem = document.getElementById('quiz-feedback');
+        const nextQuizBtn = document.getElementById('next-quiz-btn');
+        const showResultBtn = document.getElementById('show-result-btn');
+
+        // ページの状態を管理する変数
+        let currentTopic = '';
+        let currentQuizIndex = 0;
+        let correctAnswers = 0;
+
+        // 各キャラクターのコンテンツデータ
+        const content = {
+            default: {
+                topics: {
+                    democracy: {
+                        title: "大正デモクラシーと政治",
+                        description: "大正時代は、民衆が政治に参加しようとする動きが活発化した「大正デモクラシー」の時代でした。政党政治が発展し、普通選挙を求める運動が全国に広がります。これにより、国民の声が政治に反映されやすくなりました。",
+                        detail: "<p>大正時代（1912〜1926年）は、政治学者の<strong>吉野作造</strong>が唱えた<strong>「民本主義」</strong>が大きな影響を与えました。これは、民主主義とは少し異なり、「主権は天皇にあるが、政治は民衆の意向を尊重して行うべき」という考え方です。この思想を背景に、政党政治が発展し、<strong>普通選挙法（1925年）</strong>が制定されて、25歳以上のすべての男子が選挙権を持つことになりました。しかし、同時に<strong>治安維持法（1925年）</strong>も制定され、社会主義運動などが厳しく取り締まられるという負の側面もありました。</p>",
+                        quiz: [
+                            {
+                                question: "大正時代に「民本主義」を唱えた政治学者は誰ですか？",
+                                options: ["吉野作造", "美濃部達吉", "大隈重信", "犬養毅"],
+                                answer: 0
+                            },
+                            {
+                                question: "普通選挙法が制定されたのは何年ですか？",
+                                options: ["1918年", "1920年", "1923年", "1925年"],
+                                answer: 3
+                            }
+                        ]
+                    },
+                    economy: {
+                        title: "第一次世界大戦と経済発展",
+                        description: "第一次世界大戦が始まると、日本は連合国側に加わり、ヨーロッパの産業が停滞した隙に輸出を急増させました。これを「大戦景気」と呼び、重化学工業を中心に経済が大きく発展しました。この時代、成金と呼ばれる人々が多数現れました。",
+                        detail: "<p>1914年から始まった第一次世界大戦は、日本にとって「<strong>大戦景気</strong>」という好機をもたらしました。ヨーロッパの列強が戦争に専念する中、日本はアジア市場での輸出を拡大し、造船業や紡績業、鉄鋼業といった重化学工業が大きく発展しました。この好景気により、<strong>成金</strong>と呼ばれる新興富裕層が多数現れましたが、物価も急上昇し、<strong>米騒動（1918年）</strong>のような社会不安も引き起こされました。戦後（1920年）には不況が訪れ、経済は混乱しました。</p>",
+                        quiz: [
+                            {
+                                question: "第一次世界大戦中の好景気は一般に何と呼ばれますか？",
+                                options: ["バブル景気", "大戦景気", "好景気", "戦勝景気"],
+                                answer: 1
+                            },
+                            {
+                                question: "米騒動が起きたのは何年ですか？",
+                                options: ["1912年", "1914年", "1918年", "1920年"],
+                                answer: 2
+                            }
+                        ]
+                    },
+                    earthquake: {
+                        title: "関東大震災と社会の変化",
+                        description: "1923年に発生した関東大震災は、首都圏に甚大な被害をもたらしました。この震災を機に、近代的な都市計画が進められ、新しい建築様式や生活スタイルが生まれました。一方で、社会の混乱からさまざまなデマが流れ、悲劇も起こりました。",
+                        detail: "<p>1923年9月1日、<strong>関東大震災</strong>が発生しました。この大地震は東京と横浜を中心に壊滅的な被害をもたらしました。震災後の復興では、<strong>後藤新平</strong>による<strong>帝都復興事業</strong>が進められ、碁盤の目のような道路網や公園、近代的な建物が整備されました。しかし、混乱の中で「朝鮮人が井戸に毒を入れた」といったデマが流れ、多くの朝鮮人や社会主義者、中国人が虐殺されるという悲劇も起きました。</p>",
+                        quiz: [
+                            {
+                                question: "関東大震災が発生したのは何年ですか？",
+                                options: ["1912年", "1918年", "1920年", "1923年"],
+                                answer: 3
+                            },
+                            {
+                                question: "関東大震災後の帝都復興事業を進めた人物は誰ですか？",
+                                options: ["原敬", "後藤新平", "吉野作造", "桂太郎"],
+                                answer: 1
+                            }
+                        ]
+                    }
+                },
+                timeline: [
+                    "1912年：大正時代が始まる",
+                    "1914年：第一次世界大戦が始まる",
+                    "1918年：米騒動が発生",
+                    "1920年：戦後恐慌が発生",
+                    "1923年：関東大震災が発生",
+                    "1925年：普通選挙法と治安維持法が制定される",
+                    "1926年：大正時代が終わる"
+                ]
+            },
+            tanjiro: {
+                topics: {
+                    democracy: {
+                        title: "みんなの想いが一つに！大正デモクラシー！",
+                        description: "政治なんて難しそうに聞こえるけど、大正デモクラシーは、みんなが『もっと良い世の中にしたい！』って想いを一つにした時代のことなんだ。政治学者の吉野作造が唱えた「民本主義」や、美濃部達吉の「天皇機関説」がその中心で、1925年にはついに男子普通選挙法が実現したんだ。その熱い気持ちが、日本を変えていったんだよ！",
+                        detail: "<p>大正時代（1912〜1926年）は、みんなの心を燃やして、日本をより良い国にしようと立ち上がった時代なんだ！中でも、<strong>吉野作造</strong>という人が唱えた<strong>「民本主義」</strong>という考え方は、すごく大切だった。これは、『天皇の力はすごく大きいけど、政治はみんなの意見をちゃんと聞いて、そのためにあるべきだ』っていう、みんなの気持ちに寄り添った考え方だったんだ。そして、みんなの頑張りが実を結んで、<strong>1925年</strong>には<strong>男子普通選挙法</strong>ができた！これで、25歳以上の男の人なら、誰でも国を動かす人を選ぶことができるようになったんだ。でも、同時に鬼のような恐ろしい<strong>治安維持法（1925年）</strong>ができて、みんなが自由に話すことが難しくなったという、悲しい面もあったんだ。</p>",
+                        quiz: [
+                            {
+                                question: "吉野作造が唱えた、民衆の意見を尊重するべきだという思想は何ですか？",
+                                options: ["民主主義", "民本主義", "全体主義", "国民主権"],
+                                answer: 1
+                            },
+                            {
+                                question: "男子普通選挙法と同じ年に制定された、思想を取り締まる法律は何ですか？",
+                                options: ["徴兵令", "治安警察法", "治安維持法", "国民総動員法"],
+                                answer: 2
+                            }
+                        ]
+                    },
+                    economy: {
+                        title: "鬼を倒す強さに！大戦景気と経済！",
+                        description: "第一次世界大戦は、辛い戦いだったけど、日本は外国に品物をたくさん売って、国全体が強くなったんだ。この「大戦景気」で、重化学工業が大きく発展したんだ。その一方で、たくさんの成金が現れて、格差が広がったという悲しい側面もあったんだ。俺たちが鬼を倒す力をつけたみたいに、日本も世界で活躍する力をつけた時代なんだ！",
+                        detail: "<p>1914年から始まった第一次世界大戦は、まるで世界中の鬼たちが戦い始めたみたいに、すさまじい戦いだったんだ。でも、日本は戦場から遠かったおかげで、ヨーロッパに品物をたくさん売ることができて、国がどんどん強くなっていった。これを「<strong>大戦景気</strong>」って呼ぶんだ。特に、造船や鉄鋼みたいな重いものがどんどん作られるようになって、まるで鬼を倒す刀の切れ味が上がったみたいに、日本は経済的に強くなったんだ！でも、そのせいで<strong>成金</strong>と呼ばれるお金持ちがたくさん現れて、貧しい人とのお金の差が大きくなってしまった。そして、お米の値段が上がりすぎて、**1918年**に<strong>米騒動</strong>という悲しい事件も起きてしまったんだ。</p>",
+                        quiz: [
+                            {
+                                question: "「大戦景気」で特に発展した工業の種類は何ですか？",
+                                options: ["繊維工業", "食品工業", "重化学工業", "軽工業"],
+                                answer: 2
+                            },
+                            {
+                                question: "大戦景気の間に、物価の上昇をきっかけに起きた事件は何ですか？",
+                                options: ["関東大震災", "米騒動", "普通選挙法制定", "護憲運動"],
+                                answer: 1
+                            }
+                        ]
+                    },
+                    earthquake: {
+                        title: "諦めるな！関東大震災を乗り越えろ！",
+                        description: "1923年、大正時代に大きな地震があったんだ。家も街も壊れてしまったけど、人々は心を一つにして、立ち上がった！帝都復興事業で近代的な街がつくられ、新しい文化が生まれたんだ。一方で、混乱の中で朝鮮人や社会主義者が殺害されるという悲劇も起きてしまった。悲しい出来事も、ちゃんと向き合って学んでいこう！",
+                        detail: "<p>大正12年、**1923年9月1日**に、街が鬼に壊されたみたいに大きな地震があったんだ。それが<strong>関東大震災</strong>だ。家も道路もめちゃくちゃになって、たくさんの人が辛い思いをした。でも、日本中の人が助け合って、みんなで立ち上がったんだ。<strong>後藤新平</strong>という人が中心になって、まるで新しい街を作るように、<strong>帝都復興事業</strong>が進められた。おかげで、水道や電気、道路が整備されて、以前よりも暮らしやすい街になったんだ。でも、この混乱に乗じて、「朝鮮人が井戸に毒を入れた」みたいな、嘘のうわさ（デマ）が広まって、たくさんの人が命を落としてしまった。どんなにつらい状況でも、正しい心でいなくちゃいけないんだと、教えてくれる出来事だったよ。</p>",
+                        quiz: [
+                            {
+                                question: "関東大震災が発生したのは何年ですか？",
+                                options: ["1918年", "1923年", "1925年", "1926年"],
+                                answer: 1
+                            },
+                            {
+                                question: "関東大震災後の復興事業で中心的な役割を果たした人物は誰ですか？",
+                                options: ["吉野作造", "後藤新平", "田中義一", "西園寺公望"],
+                                answer: 1
+                            }
+                        ]
+                    }
+                },
+                timeline: [
+                    "1912年：大正時代が始まる",
+                    "1914年：第一次世界大戦が始まる",
+                    "1918年：米騒動が発生",
+                    "1920年：戦後恐慌が発生",
+                    "1923年：関東大震災が発生",
+                    "1925年：普通選挙法と治安維持法が制定される",
+                    "1926年：大正時代が終わる"
+                ]
+            },
+            zenitsu: {
+                topics: {
+                    democracy: {
+                        title: "なんでみんなで喧嘩するの！？大正デモクラシー！",
+                        description: "デモクラシーって、みんなが『あれも嫌だ！これも嫌だ！』って大声で叫ぶことなんだって！怖いよぉ！吉野作造とかいう人が「民本主義」って言ってたらしいけど、僕はそんな難しい言葉、無理だよぉ！1925年に普通選挙法ができたって？ああああ、ややこしいことばっかりだぁ！",
+                        detail: "<p>ああああ、もうやだよぉ！歴史の授業って、怖いことばっかりなんだから！大正時代（1912〜1926年）は、みんなで『政治を何とかしてほしい！』って叫んでた時代なんだって…。<strong>吉野作造</strong>って人が<strong>「民本主義」</strong>とか言ってたらしいけど、僕にはよく分かんないし、とにかくみんなが怒ってて怖いんだよぉ！で、結局、みんなの意見を少し聞いてくれるようになって、<strong>1925年</strong>に<strong>男子普通選挙法</strong>ができたらしいけど、そのかわりに<strong>治安維持法</strong>とかいう、もっと怖い法律もできちゃったんだって！ああああ、もう嫌だ！僕、眠りたい！</p>",
+                        quiz: [
+                            {
+                                question: "「民本主義」を唱えた吉野作造は何を主張しましたか？",
+                                options: ["政治をすべて天皇が決めるべき", "民衆の意向を尊重して政治を行うべき", "選挙を廃止するべき", "政治家がすべてを決めるべき"],
+                                answer: 1
+                            },
+                            {
+                                question: "男子普通選挙法で選挙権が与えられたのは、何歳以上の誰ですか？",
+                                options: ["20歳以上の女性", "25歳以上の男性", "30歳以上の男性", "20歳以上の男性と女性"],
+                                answer: 1
+                            }
+                        ]
+                    },
+                    economy: {
+                        title: "戦争で儲けるとか、怖すぎない！？",
+                        description: "第一次世界大戦って、みんなが戦ってる時に、日本だけこっそりお金を稼いでたんだって…！「大戦景気」とか言って成金がウハウハしてたらしいけど、そんなことしたら絶対後で悪い鬼が来るに決まってるよ！ほら、1920年には不景気になっちゃったんだって！ああああ、考えただけで怖いよぉ！",
+                        detail: "<p>うわぁぁぁぁぁぁ！戦争が始まったのに、日本だけニヤニヤしながらお金を稼いでたなんて、怖すぎるよ！<strong>第一次世界大戦（1914年〜）</strong>のおかげで、日本は<strong>「大戦景気」</strong>になって、<strong>成金</strong>とかいうお金持ちが、すごい贅沢を始めたんだって！ああ、考えただけで鳥肌が立つ！でも、その後、やっぱり悪いことが起きたんだ！<strong>1920年</strong>には<strong>戦後恐慌</strong>になって、お金持ちの人が一気に貧乏になっちゃったらしいんだ！ほら、やっぱり！いいことばかりじゃないんだよぉ！こんなの、絶対嫌だぁ！</p>",
+                        quiz: [
+                            {
+                                question: "第一次世界大戦中の日本の経済好景気を何と呼びますか？",
+                                options: ["バブル景気", "大戦景気", "景気循環", "成金ブーム"],
+                                answer: 1
+                            },
+                            {
+                                question: "大戦景気によって物価が上がり、1918年に全国で起きた暴動は何ですか？",
+                                options: ["百姓一揆", "米騒動", "選挙暴動", "物価暴動"],
+                                answer: 1
+                            }
+                        ]
+                    },
+                    earthquake: {
+                        title: "うわあああ！地震だよ！逃げろおおお！",
+                        description: "関東大震災なんて、本当に最悪だよぉ！1923年の9月1日、いきなり鬼みたいな地震が来たんだって！街が全部壊れちゃうなんて、僕もう生きていけない！しかも、その後の混乱で、ひどい噂が広まってたくさんの人が犠牲になったらしいよ！絶対こんな恐ろしい時代には生まれたくないよぉ！禰󠄀豆子ちゃあああああ！",
+                        detail: "<p>ああああ、<strong>1923年9月1日</strong>に、関東で鬼みたいな地震が来たんだって！それが<strong>関東大震災</strong>だよ！建物が壊れて、火事も起きて、街がボロボロになっちゃったらしいんだ！<strong>後藤新平</strong>って人が、街を立て直そうと頑張ったらしいけど、そんなことより、その後のことがもっと怖いんだ！『朝鮮人が井戸に毒を入れた』とか、デタラメな噂が広がって、たくさんの人が殺されちゃったんだって！ああ、なんて恐ろしい！僕、本当に震えが止まらないよぉ！</p>",
+                        quiz: [
+                            {
+                                question: "関東大震災が発生した年月日は？",
+                                options: ["1920年9月1日", "1923年9月1日", "1925年10月1日", "1926年12月1日"],
+                                answer: 1
+                            },
+                            {
+                                question: "震災後の混乱で広がったデマによって、多くの人々が虐殺されるという悲劇が起こりました。これは主に誰が標的とされましたか？",
+                                options: ["貧しい人々", "社会主義者や朝鮮人", "政治家", "軍人"],
+                                answer: 1
+                            }
+                        ]
+                    }
+                },
+                timeline: [
+                    "1912年：大正時代が始まる",
+                    "1914年：第一次世界大戦が始まる",
+                    "1918年：米騒動が発生",
+                    "1920年：戦後恐慌が発生",
+                    "1923年：関東大震災が発生",
+                    "1925年：普通選挙法と治安維持法が制定される",
+                    "1926年：大正時代が終わる"
+                ]
+            },
+            nezuko: {
+                topics: {
+                    democracy: {
+                        title: "むー！むーむむー！！",
+                        description: "むー！むーむーむ！むーむむ！むーむーむむ！むむーむむー（1925）！",
+                        detail: "<p>むー！むーむむー！むむーむー、むむむ！むむーむー、むーむむむー！むーむーむ！むーむむー！むむーむむー、むーむむ（1925年）！むーむむむ！</p>",
+                        quiz: [
+                            {
+                                question: "むーむむーむー？",
+                                options: ["むーむー", "むーむむー", "むむむ", "むーむ"],
+                                answer: 1
+                            },
+                            {
+                                question: "むーむむーむむー（1925）？",
+                                options: ["むむー", "むーむむむー", "むーむーむー", "むーむー"],
+                                answer: 1
+                            }
+                        ]
+                    },
+                    economy: {
+                        title: "むーむーむむー！",
+                        description: "むーむむ、むーむーむー！むー！むむーむむ、むーむーむむー！むーむー！むーむむむー！むーむむーむ！",
+                        detail: "<p>むー！むーむむー！むーむむ！むーむむむーむむー（1914）！むーむむー！むーむむむむーむむー！むーむむむー！むーむむ！むーむむ！</p>",
+                        quiz: [
+                            {
+                                question: "むーむむーむむむーむー？",
+                                options: ["むむむー", "むーむむーむむー", "むーむむーむ", "むーむむ"],
+                                answer: 1
+                            },
+                            {
+                                question: "むーむーむむむー？（1918）",
+                                options: ["むーむむー", "むむーむ", "むむむー", "むーむーむー"],
+                                answer: 3
+                            }
+                        ]
+                    },
+                    earthquake: {
+                        title: "むーむむー！",
+                        description: "むむーむむー（1923）！むーむむむ！むむーむむーむむーむむー！むーむむむ！むーむー、むーむむ！",
+                        detail: "<p>むーむーむー、むーむむー（1923年9月1日）！むーむー！むーむむー！むーむむーむむーむむーむむーむー！むむーむー！むーむむむむー！むーむむーむー！</p>",
+                        quiz: [
+                            {
+                                question: "むーむむーむむー（1923）？",
+                                options: ["むーむー", "むむーむむー", "むーむむー", "むーむーむむー"],
+                                answer: 1
+                            },
+                            {
+                                question: "むむーむむーむむーむむーむむーむむー？",
+                                options: ["むむむ", "むーむーむー", "むーむむー", "むーむー"],
+                                answer: 2
+                            }
+                        ]
+                    }
+                },
+                timeline: [
+                    "1912年：大正時代が始まる",
+                    "1914年：第一次世界大戦が始まる",
+                    "1918年：米騒動が発生",
+                    "1920年：戦後恐慌が発生",
+                    "1923年：関東大震災が発生",
+                    "1925年：普通選挙法と治安維持法が制定される",
+                    "1926年：大正時代が終わる"
+                ]
+            }
+        };
+
+        // サイトのテキストと画像を更新する関数
+        const updateContent = (character) => {
+            const currentContent = content[character];
+
+            // トップページのコンテンツを更新
+            document.getElementById('doc-title').textContent = currentContent.topics.democracy.title;
+            document.getElementById('main-title').textContent = currentContent.topics.democracy.title;
+            document.getElementById('tagline').textContent = currentContent.topics.democracy.description;
+            document.getElementById('theme-intro').textContent = "先生のモードを切り替えよう！";
+            document.getElementById('intro-text').textContent = currentContent.topics.democracy.description;
+            document.getElementById('intro-btn').textContent = "探究を始める →";
+            document.getElementById('topics-title').textContent = "大正時代を紐解く3つのトピック";
+
+            document.getElementById('topic1-title').textContent = currentContent.topics.democracy.title;
+            document.getElementById('topic1-desc').textContent = currentContent.topics.democracy.description;
+            document.getElementById('topic2-title').textContent = currentContent.topics.economy.title;
+            document.getElementById('topic2-desc').textContent = currentContent.topics.economy.description;
+            document.getElementById('topic3-title').textContent = currentContent.topics.earthquake.title;
+            document.getElementById('topic3-desc').textContent = currentContent.topics.earthquake.description;
+
+            // 年表を更新
+            const timelineList = document.getElementById('timeline-list');
+            timelineList.innerHTML = '';
+            currentContent.timeline.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                li.classList.add('border-b', 'pb-2', 'last:border-b-0');
+                timelineList.appendChild(li);
+            });
+
+            // 詳細ページが表示されている場合、その内容も更新
+            if (!detailPage.classList.contains('hidden')) {
+                const topicContent = currentContent.topics[currentTopic];
+                document.getElementById('detail-title').textContent = topicContent.title;
+                document.getElementById('detail-content').innerHTML = topicContent.detail;
+
+                // クイズも再描画
+                renderQuiz(character);
+            }
+        };
+
+        // 全てのテーマクラスを削除する関数
+        const removeAllThemes = () => {
+            body.classList.remove('tanjiro-mode', 'zenitsu-mode', 'nezuko-mode');
+        };
+
+        // 詳細ページを表示する関数
+        const showDetailPage = (topicId) => {
+            currentTopic = topicId;
+            const characterMode = body.classList.contains('tanjiro-mode') ? 'tanjiro' :
+                body.classList.contains('zenitsu-mode') ? 'zenitsu' :
+                    body.classList.contains('nezuko-mode') ? 'nezuko' : 'default';
+            const topicContent = content[characterMode].topics[topicId];
+
+            // 詳細ページを更新
+            document.getElementById('detail-title').textContent = topicContent.title;
+            document.getElementById('detail-content').innerHTML = topicContent.detail;
+
+            // クイズを初期化
+            currentQuizIndex = 0;
+            correctAnswers = 0;
+            renderQuiz(characterMode);
+
+            // ページの表示を切り替え
+            topicListPage.classList.add('hidden');
+            detailPage.classList.remove('hidden');
+        };
+
+        // クイズを表示する関数
+        const renderQuiz = (characterMode) => {
+            const quizData = content[characterMode].topics[currentTopic].quiz[currentQuizIndex];
+
+            quizQuestionElem.textContent = quizData.question;
+            quizOptionsElem.innerHTML = '';
+            quizFeedbackElem.textContent = '';
+            nextQuizBtn.classList.add('hidden');
+            showResultBtn.classList.add('hidden');
+
+            quizData.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.classList.add('btn', 'quiz-option-btn');
+                button.onclick = () => checkAnswer(index, quizData.answer);
+                quizOptionsElem.appendChild(button);
+            });
+        };
+
+        // 回答をチェックする関数
+        const checkAnswer = (selectedIndex, correctAnswer) => {
+            const isCorrect = selectedIndex === correctAnswer;
+            if (isCorrect) {
+                quizFeedbackElem.textContent = '正解です！';
+                correctAnswers++;
+            } else {
+                quizFeedbackElem.textContent = '残念、不正解です。';
+            }
+
+            // 全ての選択肢を無効化
+            document.querySelectorAll('.quiz-option-btn').forEach(btn => btn.disabled = true);
+
+            const characterMode = body.classList.contains('tanjiro-mode') ? 'tanjiro' :
+                body.classList.contains('zenitsu-mode') ? 'zenitsu' :
+                    body.classList.contains('nezuko-mode') ? 'nezuko' : 'default';
+
+            if (currentQuizIndex < content[characterMode].topics[currentTopic].quiz.length - 1) {
+                nextQuizBtn.classList.remove('hidden');
+            } else {
+                showResultBtn.classList.remove('hidden');
+            }
+        };
+
+        // イベントリスナーの設定
+        document.getElementById('default-btn').addEventListener('click', () => {
+            removeAllThemes();
+            updateContent('default');
+        });
+
+        document.getElementById('tanjiro-btn').addEventListener('click', () => {
+            removeAllThemes();
+            body.classList.add('tanjiro-mode');
+            updateContent('tanjiro');
+        });
+
+        document.getElementById('zenitsu-btn').addEventListener('click', () => {
+            removeAllThemes();
+            body.classList.add('zenitsu-mode');
+            updateContent('zenitsu');
+        });
+
+        document.getElementById('nezuko-btn').addEventListener('click', () => {
+            removeAllThemes();
+            body.classList.add('nezuko-mode');
+            updateContent('nezuko');
+        });
+
+        // 詳細ページへのリンク
+        topicLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const topicId = e.target.getAttribute('data-topic');
+                showDetailPage(topicId);
+            });
+        });
+
+        // 「戻る」ボタン
+        backBtn.addEventListener('click', () => {
+            topicListPage.classList.remove('hidden');
+            detailPage.classList.add('hidden');
+        });
+
+        // 「次の問題」ボタン
+        nextQuizBtn.addEventListener('click', () => {
+            currentQuizIndex++;
+            const characterMode = body.classList.contains('tanjiro-mode') ? 'tanjiro' :
+                body.classList.contains('zenitsu-mode') ? 'zenitsu' :
+                    body.classList.contains('nezuko-mode') ? 'nezuko' : 'default';
+            renderQuiz(characterMode);
+        });
+
+        // 「結果を見る」ボタン
+        showResultBtn.addEventListener('click', () => {
+            const characterMode = body.classList.contains('tanjiro-mode') ? 'tanjiro' :
+                body.classList.contains('zenitsu-mode') ? 'zenitsu' :
+                    body.classList.contains('nezuko-mode') ? 'nezuko' : 'default';
+            const totalQuestions = content[characterMode].topics[currentTopic].quiz.length;
+            quizFeedbackElem.textContent = `クイズ終了！ ${totalQuestions}問中 ${correctAnswers}問正解しました！`;
+            showResultBtn.classList.add('hidden');
+        });
+
+        // ページ読み込み時にデフォルトのコンテンツを適用
+        document.addEventListener('DOMContentLoaded', () => {
+            updateContent('default');
+        });
+    </script>
+</body>
+
+</html>
